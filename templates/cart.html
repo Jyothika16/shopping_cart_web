@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <h1>Your Cart</h1>
+    {% if cart %}
+    <ul>
+        {% for item in cart %}
+        <li>
+            {{ item.name }} - ₹{{ item.price }} x {{ item.quantity }} = ₹{{ item.price * item.quantity }}
+            <form action="/update" method="post" style="display:inline;">
+                <input type="hidden" name="product_id" value="{{ item.id }}">
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="1">
+                <button type="submit">Update</button>
+            </form>
+            <a href="/remove/{{ item.id }}">Remove</a>
+        </li>
+        {% endfor %}
+    </ul>
+    <h3>Total: ₹{{ total }}</h3>
+    <a href="/checkout">Checkout</a>
+    {% else %}
+    <p>Cart is empty.</p>
+    {% endif %}
+    <br>
+    <a href="/">Back to Products</a>
+</body>
+</html>
